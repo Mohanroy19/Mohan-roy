@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result Check</title>
+<script src="data.js"></script>
+</head>
+<body>
+
+<h2>📘 Result Check</h2>
+<a href="dashboard.html">⬅ Dashboard पर जाएँ</a>
+
+<input type="text" id="roll" placeholder="Roll Number">
+<button onclick="check()">Check Result</button>
+
+<div id="out"></div>
+
+<script>
+function check(){
+    let r = document.getElementById("roll").value;
+    let found = students.find(s => s.roll == r);
+
+    if(found){
+        document.getElementById("out").innerHTML =
+        `नाम: ${found.name}<br>
+         कक्षा: ${found.class}<br>
+         कुल अंक: ${found.total}<br>
+         परिणाम: ${found.result}<br>
+         <a href="marksheet.html?roll=${found.roll}">PDF Marksheet</a>`;
+    }else{
+        document.getElementById("out").innerHTML="❌ Result नहीं मिला";
+    }
+}
+</script>
+
+</body>
+</html>

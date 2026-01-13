@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Marksheet</title>
+<script src="data.js"></script>
+</head>
+<body>
+
+<h2>📄 Marksheet</h2>
+<div id="m"></div>
+
+<button onclick="window.print()">PDF Download</button>
+<a href="dashboard.html">⬅ Dashboard पर जाएँ</a>
+
+<script>
+let url = new URLSearchParams(window.location.search);
+let roll = url.get("roll");
+let s = students.find(x => x.roll == roll);
+
+document.getElementById("m").innerHTML = `
+नाम: ${s.name}<br>
+कक्षा: ${s.class}<br>
+कुल अंक: ${s.total}<br>
+परिणाम: ${s.result}`;
+</script>
+
+</body>
+</html>
